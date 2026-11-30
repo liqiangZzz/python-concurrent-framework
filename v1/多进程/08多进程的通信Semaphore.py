@@ -51,7 +51,7 @@ if __name__ == '__main__':
         p1 = Process(target=add_data, args=(shared_data, can_read, can_write))
         p2 = Process(target=read_data, args=(shared_data, can_read, can_write))
 
-        p2.daemon = True
+        p2.daemon = True  # 子进程p2设置为守护进程，主进程结束时会自动结束
         p1.start()
         p2.start()
 
